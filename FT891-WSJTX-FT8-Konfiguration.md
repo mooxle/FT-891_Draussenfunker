@@ -17,165 +17,25 @@
 
 ## FT-891 Menü-Einstellungen
 
-Die folgenden Einstellungen werden über das Menü des FT-891 vorgenommen (Lange 'F'-Taste).
+Die folgenden Einstellungen werden über das Menü des FT-891 vorgenommen (**`F`-Taste lang drücken**).
 
----
-
-### 05-06 CAT RATE – Schnittstellengeschwindigkeit
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `9600` |
-| **Werkseinstellung** | `4800` |
-
-Die CAT-Rate legt fest, mit welcher Geschwindigkeit der Computer mit dem Funkgerät kommuniziert. `9600` Baud ist der de-facto Standard der meisten Logging- und Digitalmodus-Programme und sorgt für maximale Kompatibilität. Die Software (z.B. WSJT-X) muss auf den selben Wert eingestellt werden. Bei mir funktioniert z.B. auch 38400. 
-
----
-
-### 05-07 CAT TOT – Timeout für CAT-Befehle
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `1000` ms |
-| **Werkseinstellung** | `10` ms |
-
-Der Timeout verhindert, dass das Gerät bei einer hängenden CAT-Verbindung dauerhaft blockiert. Die Werkseinstellung von 10 ms ist für reale Computersysteme zu knapp – 1000 ms (1 Sekunde) gibt der Software ausreichend Spielraum.
-
----
-
-### 05-08 CAT RTS – RTS-Signal
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `DISABLE` |
-| **Werkseinstellung** | `ENABLE` |
-
-RTS (Request to Send) ist eine veraltete Methode zur PTT-Steuerung über die Serielle Schnittstelle. Da die PTT-Kontrolle über **Rig Control** (CAT) erfolgt, wird RTS nicht benötigt und deaktiviert.
-
----
-
-### 07-12 PC KEYING – PC-Tastensteuerung
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `OFF` |
-| **Werkseinstellung** | `OFF` |
-
-Bleibt auf `OFF`. Die PTT-Steuerung läuft über Rig Control (CAT), nicht über DTR/RTS-Pins oder den DAKY-Pin des 6-Pin-DIN-Steckers.
-
----
-
-### 08-01 DATA MODE – Datenmodus-Auswahl
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `OTHERS` |
-| **Werkseinstellung** | `PSK` |
-
-Das FT-891 unterscheidet intern zwischen RTTY, PSK und „Others". Da FT8 und die meisten modernen Digitalmoden keiner der vordefinierten Kategorien entsprechen, wird `OTHERS` gewählt. PSK könnte den internen PSK-Modem des Geräts aktivieren und die Übertragung verfälschen.
-
----
-
-### 08-03 OTHERS DISP & 08-04 OTHERS SHIFT – Frequenzoffset
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `1500 Hz` |
-| **Werkseinstellung** | `0 Hz` |
-
-**Diese Einstellung ist entscheidend für ein vollständiges FT8-Spektrum!**
-
-FT8 nutzt einen Frequenzbereich von 0–3000 Hz innerhalb der SSB-Bandbreite. Das Funkgerät und die Software müssen sich einigen, auf welchen Offsetbereich sie sich beziehen. Beide Werte auf `1500 Hz` zu setzen zentriert das Nutzfenster und stellt sicher, dass das gesamte FT8-Spektrum sichtbar und nutzbar ist.
-
-> ⚠️ **Hinweis:** Bei `0 Hz` werden Signale oberhalb ~1500 Hz vom internen Filter des FT-891 abgeschnitten – selbst wenn WDH auf 3000 Hz steht (siehe unten). **Erst durch die 1500-Hz-Einstellung ist das komplette FT8-Band sichtbar.**
-
----
-
-### 08-05 DATA LCUT FREQ – Unterer Frequenz-Cutoff
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `OFF` |
-| **Werkseinstellung** | `300 Hz` |
-
-Der untere Frequenzfilter schneidet standardmäßig alles unter 300 Hz ab – für Digitalmoden unerwünscht. Auf `OFF` stellen, damit das Signal unverändert bleibt.
-
----
-
-### 08-07 DATA HCUT FREQ – Oberer Frequenz-Cutoff
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `OFF` |
-| **Werkseinstellung** | `3000 Hz` |
-
-Analog zum unteren Cutoff: Auch hier soll der FT-891 nicht in das Signal eingreifen. Auf `OFF` stellen (Encoder im Menü im Uhrzeigersinn drehen, bis `OFF` erscheint).
-
----
-
-### 08-09 DATA IN SELECT – Audioquelle für Dateneingang
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `REAR` |
-| **Werkseinstellung** | `REAR` |
-
-Belässt man auf `REAR` – das Audio kommt über den 6-Pin-DIN-Stecker an der Rückseite (wie beim Digirig DR-891).
-
----
-
-### 08-10 DATA PTT SELECT – PTT-Methode
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `DAKY` |
-| **Werkseinstellung** | `DAKY` |
-
-Bleibt auf `DAKY`. Die eigentliche PTT-Steuerung erfolgt über Rig Control (CAT) – diese Einstellung ist daher für unsere Konfiguration irrelevant, muss aber auf einen Wert gesetzt sein.
-
----
-
-### 08-11 DATA OUT LEVEL – Audiopegel Datenausgang
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `50` |
-| **Werkseinstellung** | `50` |
-
-Ein guter Ausgangswert. Die Feinabstimmung des Pegels erfolgt in der Software (WSJT-X).
-
----
-
-### 08-12 DAT BFO – Seitenband für Datenmoden
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `USB` |
-| **Werkseinstellung** | `LSB` |
-
-FT8 und nahezu alle modernen Digitalmoden werden im **Oberband (USB)** betrieben – so schreibt es der Bandplan vor. Auf `USB` umstellen.
-
----
-
-### 16-03 HF PWR – Sendeleistung für HF-Bänder
-
-| | Wert |
-|---|---|
-| **Empfohlen** | Nach Bedarf |
-| **Werkseinstellung** | `100` W |
-
-Der FT-891 hat separate Leistungseinstellungen je Modus. **Menü 16-03 steuert die Sendeleistung im Datenmodus.** FT8 funktioniert hervorragend mit 25–50 W – mehr ist meist nicht nötig und schont PA und Antenne.
-
----
-
-### 16-04 DATA GAIN – Eingangspegel Daten
-
-| | Wert |
-|---|---|
-| **Empfohlen** | `50` |
-| **Werkseinstellung** | `50` |
-
-Steuert den Eingangspegel des Audiosignals vom Interface (wenn 08-09 auf `REAR` steht). Der Standardwert 50 ist ein guter Ausgangspunkt; Feinabstimmung in WSJT-X.
+| Menü | Name | Empfohlen | Werkseinstellung | Hinweis |
+|------|------|-----------|-----------------|---------|
+| 05-06 | CAT RATE | `9600` | `4800` | Muss mit WSJT-X übereinstimmen. Höhere Werte (z.B. 38400) funktionieren ebenfalls. |
+| 05-07 | CAT TOT | `1000 ms` | `10 ms` | 10 ms ist für reale Systeme zu knapp – 1000 ms gibt der Software ausreichend Spielraum. |
+| 05-08 | CAT RTS | `DISABLE` | `ENABLE` | RTS wird nicht benötigt, da PTT über CAT (Rig Control) läuft. |
+| 07-12 | PC KEYING | `OFF` | `OFF` | Bleibt aus – PTT-Steuerung erfolgt über CAT, nicht über DTR/RTS. |
+| 08-01 | DATA MODE | `OTHERS` | `PSK` | FT8 gehört zu keiner vordefinierten Kategorie; `PSK` könnte den internen Modem aktivieren. |
+| 08-03 | OTHERS DISP | `1500 Hz` | `0 Hz` | ⚠️ Entscheidend! Zentriert das FT8-Nutzfenster. Bei `0 Hz` werden Signale >1500 Hz abgeschnitten. |
+| 08-04 | OTHERS SHIFT | `1500 Hz` | `0 Hz` | ⚠️ Wie 08-03 – beide Werte müssen auf `1500 Hz` stehen. |
+| 08-05 | DATA LCUT FREQ | `OFF` | `300 Hz` | Unterer Frequenzfilter deaktivieren – soll das Signal nicht beschneiden. |
+| 08-07 | DATA HCUT FREQ | `OFF` | `3000 Hz` | Oberen Filter ebenfalls deaktivieren (Encoder im Uhrzeigersinn bis `OFF`). |
+| 08-09 | DATA IN SELECT | `REAR` | `REAR` | Bleibt auf `REAR` – Audio kommt über den 6-Pin-DIN-Stecker (Digirig DR-891). |
+| 08-10 | DATA PTT SELECT | `DAKY` | `DAKY` | Bleibt auf `DAKY` – für CAT-PTT irrelevant, muss aber gesetzt sein. |
+| 08-11 | DATA OUT LEVEL | `50` | `50` | Guter Ausgangswert; Feinabstimmung in WSJT-X. |
+| 08-12 | DAT BFO | `USB` | `LSB` | FT8 und moderne Digitalmoden laufen im Oberband – Bandplan schreibt USB vor. |
+| 16-03 | HF PWR | nach Bedarf | `100 W` | Datenmodus-Sendeleistung. 25–50 W reichen für FT8 vollkommen aus. |
+| 16-04 | DATA GAIN | `50` | `50` | Eingangspegel vom Interface; Feinabstimmung in WSJT-X. |
 
 ---
 
